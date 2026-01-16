@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle, #1a001a, #000);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Georgia", serif;
+  color: white;
+}
+
+/* Main container */
+.scene {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+}
+
+/* Photo */
+.photo {
+  width: 300px;
+  height: 420px;
+  background: url("crush.jpg") center / cover no-repeat;
+  border-radius: 25px;
+  box-shadow: 0 0 50px rgba(255,105,180,0.9);
+}
+
+/* Caption */
+.caption {
+  margin-top: 15px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: #ffb6d9;
+}
+
+/* Admirer silhouette */
+.admirer {
+  position: absolute;
+  bottom: -10px;
+  left: -120px;
+  width: 100px;
+  opacity: 0.4;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  pointer-events: none;
+  animation: rise 4s linear forwards;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateY(-120vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Tap hint */
+.hint {
+  position: fixed;
+  bottom: 20px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+  <div class="photo"></div>
+  <div class="caption">The most beautiful person in the world</div>
+
+  <!-- Optional admirer -->
+  <img src="admirer.png" class="admirer" alt="">
+</div>
+
+<div class="hint">Tap anywhere 💗</div>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+let started = false;
+
+// Tap / click interaction
+document.addEventListener("click", (e) => {
+  if (!started) {
+    music.play();
+    started = true;
+  }
+
+  for (let i = 0; i < 8; i++) {
+    createHeart(e.clientX, e.clientY);
+  }
+});
+
+// Create hearts
+function createHeart(x, y) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = x + (Math.random() * 60 - 30) + "px";
+  heart.style.top = y + "px";
+  heart.style.fontSize = Math.random() * 25 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 4000);
+}
+
+// Ambient heart rain
+setInterval(() => {
+  createHeart(Math.random() * window.innerWidth, window.innerHeight);
+}, 500);
+</script>
+
+</body>
+</html>
